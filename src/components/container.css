@@ -1,0 +1,16 @@
+.weather-container{
+    width: 50vh;
+    height: 40vh;
+    border: 5px solid black;
+    border-radius: 15px;
+    padding: 20px;
+    background-color: #55cc55;
+}
+
+.temperture-container{
+    cursor: pointer;
+}
+
+.temperture-container:hover{
+    text-decoration: underline;
+}
