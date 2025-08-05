@@ -15,14 +15,21 @@ function App() {
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState<{ city_name: string; country: string }[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
 
   useEffect(() => {
     async function getData() {
+      setIsError(false);
       const response = await fetch(`https://api.weatherapi.com/v1/forecast.json?key=62c58cce81e3477ba68201821252003&q=${selectedCity}&days=5&aqi=no&alerts=no`);
       const newData = await response.json();
+      if (newData.error) {
+        setIsError(true);
+        console.error("Error⚠️")
+      }
       setData(newData);
       console.log(newData);
       setIsLoading(false);
+      return newData;
     }
     setIsLoading(true);
     getData();
@@ -33,11 +40,12 @@ function App() {
   return (
     <>
       <Header 
-      icon={data.current.condition.icon} 
+      icon={data.current?.condition?.icon} 
       query={query} 
       setQuery={setQuery} 
       suggestions={suggestions} 
       setSuggestions={setSuggestions}
+      setSelectedCity={setSelectedCity}
       isLoading={isLoading}
       />
       <Suggestions 
@@ -48,7 +56,9 @@ function App() {
       location={data.location} 
       current={data.current} 
       forecast={data.forecast}
+      error={data.error}
       isLoading={isLoading}
+      isError={isError}
       />
     </>
   )

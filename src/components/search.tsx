@@ -15,9 +15,17 @@ const Search = (prop) => {
         }
     };
 
+    const handleKeyDown = (event) => {
+        if (event.key === "Enter") {
+            prop.setSelectedCity(event.target.value)
+            console.log("selected city is: ", event.target.value);
+        }
+    }
+
     return (
         <div className='searchBar'>
-            <input type="text" value={prop.query} onChange={handleChange} placeholder="Search for a city..." />
+            <input type="text" value={prop.query} onChange={handleChange} placeholder="Search for a city..." onKeyDown={handleKeyDown}/>
+            <button onClick={() => prop.setSelectedCity(prop.query)}>Search</button>
         </div>
     );
 };
