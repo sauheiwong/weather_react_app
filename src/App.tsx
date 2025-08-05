@@ -46,20 +46,23 @@ function App() {
       suggestions={suggestions} 
       setSuggestions={setSuggestions}
       setSelectedCity={setSelectedCity}
-      isLoading={isLoading}
       />
       <Suggestions 
       suggestions={suggestions} 
       setSelectedCity={setSelectedCity}
       />
-      <Container 
-      location={data.location} 
-      current={data.current} 
-      forecast={data.forecast}
-      error={data.error}
-      isLoading={isLoading}
-      isError={isError}
-      />
+      <div className="container">
+        <div className="weather-container">
+          <Container 
+          location={data.location} 
+          current={data.current} 
+          forecast={data.forecast}
+          error={data.error}
+          isLoading={isLoading}
+          isError={isError}
+          />
+        </div>
+      </div>
     </>
   )
 }

@@ -11,24 +11,17 @@ type propType = {
 }
 
 function Container(prop: propType){
+
+    if (prop.isError) return (<h2>Error: {prop.error.message}</h2>)
     
     return (
         <>
-            <div className="container">
-                <div className="weather-container">
-                    {
-                    prop.isError ? <h2>Error: {prop.error?.error?.message || prop.error?.message}</h2> :
-                        <>
-                          <Detail
-                          location={prop.location}
-                          current={prop.current}
-                          forecast={prop.forecast}
-                          isLoading={prop.isLoading}
-                          />  
-                        </>
-                    }
-                </div>
-            </div>
+            <Detail
+            location={prop.location}
+            current={prop.current}
+            forecast={prop.forecast}
+            isLoading={prop.isLoading}
+            />  
         </>
     )
 }
