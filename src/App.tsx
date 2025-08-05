@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import Header from './components/header'
 import Container from './components/container'
@@ -7,19 +7,49 @@ import sample from './response'
 
 
 import './App.css'
+import Suggestions from './components/suggestions'
 
 function App() {
-
+  const [selectedCity, setSelectedCity] = useState("vancouver");
   const [data, setData] = useState(sample);
+  const [query, setQuery] = useState('');
+  const [suggestions, setSuggestions] = useState<{ city_name: string; country: string }[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const [search, setSearch] = useState("");
-
-  const changeSearch = (e) => setSearch(e.target.value);
+  useEffect(() => {
+    async function getData() {
+      const response = await fetch(`https://api.weatherapi.com/v1/forecast.json?key=62c58cce81e3477ba68201821252003&q=${selectedCity}&days=5&aqi=no&alerts=no`);
+      const newData = await response.json();
+      setData(newData);
+      console.log(newData);
+      setIsLoading(false);
+    }
+    setIsLoading(true);
+    getData();
+    setSuggestions([]);
+    setQuery("");
+  }, [selectedCity])
 
   return (
     <>
-      <Header icon={data.current.condition.icon} value={search} setValue={changeSearch}></Header>
-      <Container location={data.location} current={data.current} forecast={data.forecast}></Container>
+      <Header 
+      icon={data.current.condition.icon} 
+      query={query} 
+      setQuery={setQuery} 
+      suggestions={suggestions} 
+      setSuggestions={setSuggestions}
+      isLoading={isLoading}
+      />
+      <Suggestions 
+      suggestions={suggestions} 
+      setSelectedCity={setSelectedCity}
+      />
+      <Container 
+      location={data.location} 
+      current={data.current} 
+      forecast={data.forecast}
+      isLoading={isLoading}
+      />
     </>
   )
 }
