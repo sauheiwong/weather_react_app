@@ -20,7 +20,7 @@ function App() {
   useEffect(() => {
     async function getData() {
       setIsError(false);
-      const response = await fetch(`https://api.weatherapi.com/v1/forecast.json?key=62c58cce81e3477ba68201821252003&q=${selectedCity}&days=5&aqi=no&alerts=no`);
+            const response = await fetch(`https://api.weatherapi.com/v1/forecast.json?key=${import.meta.env.VITE_WEATHER_API_KEY}&q=${selectedCity}&days=5&aqi=no&alerts=no`);
       const newData = await response.json();
       if (newData.error) {
         setIsError(true);

@@ -15,7 +15,7 @@ function Header(prop: propType){
     return (
       <>
       <div className="header">
-        <h1 >Weather APP {prop.isLoading && prop.icon ? <img src={prop.icon} alt="icon"></img> : "" }</h1>
+        <h1 >Weather APP</h1>
         <Search 
         query={prop.query}
         setQuery={prop.setQuery}
