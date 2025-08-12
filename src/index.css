@@ -28,6 +28,8 @@ body{
     max-height: 100px;
     min-height: 50px;
     font-size: large;
+    border-radius: 5px;
+    padding: 5px;
 }
 
 .searchBar > button {
@@ -73,7 +75,7 @@ body{
     background-color: #55cc55;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 900px) {
     .searchBar {
         position: relative;
     }

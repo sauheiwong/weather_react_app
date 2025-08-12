@@ -3,7 +3,7 @@ function Suggestions(prop) {
 
     return (
         <div className="suggestion-container">
-            {prop.suggestions.slice(0,5).map((city, index) => (
+            {prop.suggestions.slice(0,6).map((city, index) => (
                 <div key={index} onClick={() => prop.setSelectedCity(city.city_name)}>{city.city_name}, {city.country}</div>
             ))}
         </div>
